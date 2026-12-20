@@ -1,5 +1,8 @@
+
 #include "Rental.h"
 #include <iostream>
+#include <cmath>
+#include <stdexcept>
 using namespace std;
 
 int Rental::rentalCount = 0;
@@ -10,9 +13,9 @@ Rental::Rental(Car* c, Customer* cust, Date_Time start, Date_Time expectedReturn
     customer = cust;
     isActive = true;
     actualReturnDate_time = nullptr;
+    calculateTotalCost();
     rentalCount++;
     rentalId = rentalCount;
-    calculateTotalCost();
 }
 
 Rental::~Rental() {
@@ -37,12 +40,18 @@ int Rental::getRentalCount() { return rentalCount; }
 void Rental::calculateTotalCost() {
     double days = startDate_time.differenceInDays(expectedReturnDate_time);
     if (days<=0) {
-        days = 1;
+        throw runtime_error("Expected return must be after start time!");
     }
-    totalCost = car->calculatePrice(int(days));
+    totalCost = car->calculatePrice(int(ceil(days)));
 }
 
 void Rental::returnCar(Date_Time returnDate_time) {
+    if (!isActive) {
+        throw runtime_error("This rental is already closed!");
+    }
+    if (startDate_time.differenceInHours(returnDate_time) < 0) {
+        throw runtime_error("Return time cannot be before start time!");
+    }
     actualReturnDate_time = new Date_Time(returnDate_time);
     isActive = false;
     double lateFee = calculateLateFee(returnDate_time);
@@ -81,3 +90,7 @@ void Rental::displayRental() {
         }
     }
 }
+
+
+
+
