@@ -290,7 +290,6 @@ void RentalAgency::makePayment() {
         throw;
     }
 }
-}
 void RentalAgency::displayCars() {
     cout << "\n === All cars ===" << endl;
     if (cars.empty()) {
