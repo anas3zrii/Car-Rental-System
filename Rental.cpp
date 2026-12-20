@@ -1,4 +1,35 @@
+#include "Rental.h"
+#include <iostream>
+#include <cmath>
+#include <stdexcept>
+using namespace std;
 
+int Rental::rentalCount = 0;
+
+Rental::Rental(Car* c, Customer* cust, Date_Time start, Date_Time expectedReturn)
+    : startDate_time(start), expectedReturnDate_time(expectedReturn){
+    car = c;
+    customer = cust;
+    isActive = true;
+    actualReturnDate_time = nullptr;
+    calculateTotalCost();
+    rentalCount++;
+    rentalId = rentalCount;
+}
+
+Rental::~Rental() {
+    if (actualReturnDate_time != nullptr) {
+        delete actualReturnDate_time;
+    }
+}
+
+bool Rental::operator==(const Rental& other) {
+    return rentalId == other.rentalId;
+}
+
+int Rental::getRentalId() { return rentalId; }
+Car* Rental::getCar() { return car; }
+Customer* Rental::getCustomer() { return customer; }
 Date_Time Rental::getStartDate_time() { return startDate_time; }
 Date_Time Rental::getExpectedReturnDate_time() { return expectedReturnDate_time; }
 double Rental::getTotalCost() { return totalCost; }
@@ -58,7 +89,3 @@ void Rental::displayRental() {
         }
     }
 }
-
-
-
-
