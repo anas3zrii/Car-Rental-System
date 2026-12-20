@@ -184,6 +184,14 @@ void RentalAgency::makePayment() {
         if (choice < 0 || choice >= (int)rentals.size()) {
             throw out_of_range("Invalid rental selection!");
         }
+        // Prevent duplicate payments
+        for (int i = 0; i < (int)payments.size(); i++) {
+            if (payments[i]->getRentalID() == rentals[choice]->getRentalId()
+                && payments[i]->getIsPaid()) {
+                throw runtime_error("This rental is already paid!");
+            }
+        }
+
         Payment* payment = new Payment(
             rentals[choice]->getRentalId(),
             rentals[choice]->getTotalCost()
