@@ -239,43 +239,57 @@ void RentalAgency::returnCar() {
 }
 
 void RentalAgency::makePayment() {
-    try{
+    try {
         if (rentals.empty()) {
             throw runtime_error("No rentals in the system!");
         }
+
         displayRentals();
         int choice;
         cout << "Select rental number to pay:";
+
         if (!(cin >> choice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Invalid rental number!" << endl;
             return;
         }
+
         if (choice <= 0) {
             cout << "Invalid selection!" << endl;
             return;
         }
+
         choice--;
+
         if (choice < 0 || choice >= (int)rentals.size()) {
             throw out_of_range("Invalid rental selection!");
         }
+
+        if (rentals[choice]->getIsActive()) {
+            throw runtime_error("Return the car before making payment!");
+        }
+
         for (int i = 0; i < (int)payments.size(); i++) {
             if (payments[i]->getRentalID() == rentals[choice]->getRentalId()
                 && payments[i]->getIsPaid()) {
                 throw runtime_error("This rental is already paid!");
             }
         }
+
         Payment* payment = new Payment(
             rentals[choice]->getRentalId(),
             rentals[choice]->getTotalCost()
         );
+
         payment->processPayment();
         payments.push_back(payment);
+
     } catch (const exception&) {
         cout << "Operation failed." << endl;
         throw;
     }
+}
 }
 void RentalAgency::displayCars() {
     cout << "\n === All cars ===" << endl;
