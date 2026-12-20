@@ -161,7 +161,7 @@ void RentalAgency::returnCar() {
         rentals[choice]->getCar()->setAvailability(true);
         rentals[choice]->getCustomer()->sethasActiveRental(false);
 
-        cout << "\nCar rented successfully!" << endl;
+        cout << "\nCar returned successfully!" << endl;
         rentals[choice]->displayRental();
 
     } catch (runtime_error &e) {
