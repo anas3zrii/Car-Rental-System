@@ -1,10 +1,11 @@
 #include "RentalAgency.h"
 #include <iostream>
+#include <limits>
 using namespace std;
 
 int main() {
     RentalAgency agency;
-    int choice;
+    int choice = -1;
 
     do {
         cout<<"\n=== Car Rental System ===" << endl;
@@ -18,7 +19,17 @@ int main() {
         cout<<"8. View All Rentals"<<endl;
         cout<<"0. Exit"<<endl;
         cout<<"Enter your choice: ";
-        cin>>choice;
+          if (!(cin >> choice)) {
+            if (cin.eof()) {
+                return 0;
+            }
+
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid input! Please enter a number." << endl;
+            choice = -1;
+            continue;
+        }
 
         switch(choice) {
             case 1: agency.addCar(); break;
