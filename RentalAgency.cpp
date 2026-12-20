@@ -173,10 +173,9 @@ void RentalAgency::rentCar() {
 
         cout<<"\nCar rented successfully!"<<endl;
         rental ->displayRental();
-    } catch (runtime_error &e) {
-        cout << "Error:" << e.what() << endl;
-    } catch (out_of_range &e) {
-            cout << "Error:" << e.what() << endl;
+    } catch (const exception&) {
+        cout << "Operation failed." << endl;
+        throw;
     }
 }
 
@@ -233,10 +232,9 @@ void RentalAgency::returnCar() {
         cout << "\nCar returned successfully!" << endl;
         rentals[choice]->displayRental();
 
-    } catch (runtime_error &e) {
-        cout << "Error:" << e.what() << endl;
-    } catch (out_of_range &e) {
-        cout << "Error:" << e.what() << endl;
+    } catch (const exception&) {
+        cout << "Operation failed." << endl;
+        throw;
     }
 }
 
@@ -274,10 +272,9 @@ void RentalAgency::makePayment() {
         );
         payment->processPayment();
         payments.push_back(payment);
-    } catch (runtime_error &e) {
-        cout << "Error:" << e.what() << endl;
-    } catch (out_of_range &e) {
-        cout << "Error:" << e.what() << endl;
+    } catch (const exception&) {
+        cout << "Operation failed." << endl;
+        throw;
     }
 }
 void RentalAgency::displayCars() {
