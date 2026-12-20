@@ -1,6 +1,7 @@
 #include "RentalAgency.h"
 #include <iostream>
 #include <stdexcept>
+#include <limits>
 using namespace std;
 
 RentalAgency::RentalAgency() {}
@@ -20,10 +21,22 @@ void RentalAgency::addCar() {
     cout << "1. Sedan (9 OMR/day)" << endl;
     cout << "2. SUV (15 OMR/day)" << endl;
     cout << "3. Truck(20 OMR/day)" << endl;
-    cout << "Enter choice:"; cin >> type;
+    cout << "Enter choice:";
+    if (!(cin >> type)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid car type!" << endl;
+        return;
+    }
     cout << "Enter brand:"; cin >> brand;
     cout << "Enter model:"; cin >> model;
-    cout << "Enter Year:"; cin >> year;
+    cout << "Enter Year:";
+    if (!(cin >> year)) {
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << "Invalid year!" << endl;
+        return;
+    }
     cout << "Enter plateNumber:"; cin >> plateNumber;
 
     try {
@@ -76,7 +89,16 @@ void RentalAgency::rentCar() {
         displayCars();
         int carChoice;
         cout << "Select Car Number:";
-        cin >> carChoice;
+        if (!(cin >> carChoice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid car number!" << endl;
+            return;
+        }
+        if (carChoice <= 0) {
+            cout << "Invalid selection!" << endl;
+            return;
+        }
         carChoice--;
 
         if (carChoice < 0 || carChoice >= (int)cars.size()) {
@@ -89,7 +111,16 @@ void RentalAgency::rentCar() {
         displayCustomers();
         int custChoice;
         cout << "Select Customer Number:";
-        cin >> custChoice;
+        if (!(cin >> custChoice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid customer number!" << endl;
+            return;
+        }
+        if (custChoice <= 0) {
+            cout << "Invalid selection!" << endl;
+            return;
+        }
         custChoice--;
 
         if (custChoice < 0 || custChoice >= (int)customers.size()) {
@@ -100,15 +131,35 @@ void RentalAgency::rentCar() {
         }
         int sDay , sMonth , sYear , sHour , sMin;
         cout << "\nEnter start date (day month year):";
-        cin >> sDay >> sMonth >> sYear;
+        if (!(cin >> sDay >> sMonth >> sYear)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid date!" << endl;
+            return;
+        }
         cout << "\nEnter start time (hour minute):";
-        cin >> sHour >> sMin;
+        if (!(cin >> sHour >> sMin)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid time!" << endl;
+            return;
+        }
 
         int eDay , eMonth, eYear , eHour , eMin;
         cout << "Enter expected return date (day month year)";
-        cin >> eDay >> eMonth >> eYear;
+        if (!(cin >> eDay >> eMonth >> eYear)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid date!" << endl;
+            return;
+        }
         cout << "Enter expected return time (hour minute)";
-        cin >> eHour >> eMin;
+        if (!(cin >> eHour >> eMin)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid time!" << endl;
+            return;
+        }
 
         Date_Time startDT(sDay , sMonth , sYear , sHour , sMin);
         Date_Time expectedDT(eDay , eMonth , eYear , eHour , eMin);
@@ -139,7 +190,16 @@ void RentalAgency::returnCar() {
         displayRentals();
         int choice;
         cout << "Select rental number to return:";
-        cin >> choice;
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid rental number!" << endl;
+            return;
+        }
+        if (choice <= 0) {
+            cout << "Invalid selection!" << endl;
+            return;
+        }
         choice--;
 
         if (choice < 0 || choice >= (int)rentals.size()) {
@@ -151,9 +211,19 @@ void RentalAgency::returnCar() {
 
         int rDay , rMonth , rYear , rHour , rMin;
         cout << "\nEnter return date (day month year):";
-        cin >> rDay >> rMonth >> rYear;
+        if (!(cin >> rDay >> rMonth >> rYear)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid date!" << endl;
+            return;
+        }
         cout << "Enter return time (hour minute)";
-        cin >> rHour >> rMin;
+        if (!(cin >> rHour >> rMin)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid time!" << endl;
+            return;
+        }
 
         Date_Time returnDT(rDay , rMonth , rYear , rHour , rMin);
 
@@ -179,19 +249,26 @@ void RentalAgency::makePayment() {
         displayRentals();
         int choice;
         cout << "Select rental number to pay:";
-        cin >> choice;
+        if (!(cin >> choice)) {
+            cin.clear();
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            cout << "Invalid rental number!" << endl;
+            return;
+        }
+        if (choice <= 0) {
+            cout << "Invalid selection!" << endl;
+            return;
+        }
         choice--;
         if (choice < 0 || choice >= (int)rentals.size()) {
             throw out_of_range("Invalid rental selection!");
         }
-        // Prevent duplicate payments
         for (int i = 0; i < (int)payments.size(); i++) {
             if (payments[i]->getRentalID() == rentals[choice]->getRentalId()
                 && payments[i]->getIsPaid()) {
                 throw runtime_error("This rental is already paid!");
             }
         }
-
         Payment* payment = new Payment(
             rentals[choice]->getRentalId(),
             rentals[choice]->getTotalCost()
