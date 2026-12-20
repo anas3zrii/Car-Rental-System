@@ -3,9 +3,14 @@
 #include <iostream>
 #include <sstream>
 #include <iomanip>
+#include <stdexcept>
 using namespace std;
 
 Date_Time::Date_Time(int d, int mo, int y, int hr, int mi) {
+    if (y < 1900 || y > 9999 || mo < 1 || mo > 12 ||
+        d < 1 || d > 31 || hr < 0 || hr > 23 || mi < 0 || mi > 59) {
+        throw runtime_error("Invalid date or time!");
+    }
     timeStruct ={};
     timeStruct.tm_mday = d;
     timeStruct.tm_mon = mo - 1;
@@ -13,7 +18,12 @@ Date_Time::Date_Time(int d, int mo, int y, int hr, int mi) {
     timeStruct.tm_hour = hr;
     timeStruct.tm_min = mi;
     timeStruct.tm_sec = 0;
-    mktime(&timeStruct);
+    timeStruct.tm_isdst = -1;
+    if (mktime(&timeStruct) == (time_t)-1 ||
+        getDay() != d || getMonth() != mo || getYear() != y ||
+        getHour() != hr || getMinute() != mi) {
+        throw runtime_error("Invalid date or time!");
+    }
 
 }
 
