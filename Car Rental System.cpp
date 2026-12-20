@@ -1,6 +1,8 @@
+
 #include "RentalAgency.h"
 #include <iostream>
 #include <limits>
+#include <exception>
 using namespace std;
 
 int main() {
@@ -19,11 +21,10 @@ int main() {
         cout<<"8. View All Rentals"<<endl;
         cout<<"0. Exit"<<endl;
         cout<<"Enter your choice: ";
-          if (!(cin >> choice)) {
+        if (!(cin >> choice)) {
             if (cin.eof()) {
                 return 0;
             }
-
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             cout << "Invalid input! Please enter a number." << endl;
@@ -31,19 +32,26 @@ int main() {
             continue;
         }
 
-        switch(choice) {
-            case 1: agency.addCar(); break;
-            case 2: agency.addCustomer(); break;
-            case 3: agency.rentCar(); break;
-            case 4: agency.returnCar(); break;
-            case 5: agency.makePayment(); break;
-            case 6: agency.displayCars(); break;
-            case 7: agency.displayCustomers(); break;
-            case 8: agency.displayRentals(); break;
-            case 0: cout << "\n Goodbye!" << endl; break;
-            default: cout << "Invalid choice!" << endl; break;
+        try {
+            switch(choice) {
+                case 1: agency.addCar(); break;
+                case 2: agency.addCustomer(); break;
+                case 3: agency.rentCar(); break;
+                case 4: agency.returnCar(); break;
+                case 5: agency.makePayment(); break;
+                case 6: agency.displayCars(); break;
+                case 7: agency.displayCustomers(); break;
+                case 8: agency.displayRentals(); break;
+                case 0: cout << "\n Goodbye!" << endl; break;
+                default: cout << "Invalid choice!" << endl; break;
+            }
+        } catch (const exception& e) {
+            cout << "Error: " << e.what() << endl;
         }
     }while(choice != 0);
 
     return 0;
 }
+
+
+
