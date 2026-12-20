@@ -164,13 +164,12 @@ void RentalAgency::rentCar() {
         Date_Time startDT(sDay , sMonth , sYear , sHour , sMin);
         Date_Time expectedDT(eDay , eMonth , eYear , eHour , eMin);
 
-        cars[carChoice]->setAvailability(false);
-        customers[custChoice]->sethasActiveRental(true);
-
         Rental* rental = new Rental(
             cars[carChoice], customers[custChoice], startDT, expectedDT
         );
         rentals.push_back(rental);
+        cars[carChoice]->setAvailability(false);
+        customers[custChoice]->sethasActiveRental(true);
 
         cout<<"\nCar rented successfully!"<<endl;
         rental ->displayRental();
